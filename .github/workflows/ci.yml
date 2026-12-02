@@ -1,0 +1,39 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: 安装依赖
+        run: pip install -r requirements.txt
+
+      - name: 主流程（应全绿）
+        run: pytest -q --junitxml=artifacts/junit.xml
+
+      - name: 故障注入演示（预期失败，验证取证链路）
+        continue-on-error: true
+        run: pytest demo --env mock_fault -q
+
+      - name: 上传取证包
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidence-py${{ matrix.python-version }}
+          path: artifacts/
+          retention-days: 7

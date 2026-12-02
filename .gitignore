@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# 运行产物（含失败取证包）
+artifacts/
+
+# 编辑器
+.idea/
+.vscode/
+.DS_Store

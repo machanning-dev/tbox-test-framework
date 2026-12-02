@@ -1,0 +1,22 @@
+# 数据驱动：用例数据与代码分离。
+# 新增一个 DID 校验只需要在这里加 5 行，不用动 Python 代码 ——
+# 这也是非编程背景的同事能独立维护用例的前提。
+
+cases:
+  - id: read_vin
+    description: 默认会话读取 VIN（0xF190）
+    did: 0xF190
+    session: default
+    expect_ascii: LSVTB0X1SN1234567
+
+  - id: read_part_number
+    description: 默认会话读取零件号（0xF187）
+    did: 0xF187
+    session: default
+    expect_ascii: TBOX-2024-001
+
+  - id: read_serial_in_extended
+    description: 扩展会话读取 ECU 序列号（0xF18C，默认会话应被拒绝）
+    did: 0xF18C
+    session: extended
+    expect_ascii: SN20240001

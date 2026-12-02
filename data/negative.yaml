@@ -1,0 +1,23 @@
+# 负向用例：验证 DUT 在异常输入下返回正确的 NRC。
+# 负向用例的"通过"标准是「收到预期的错误」，而不是「没有报错」。
+
+cases:
+  - id: unknown_did
+    description: 读取不存在的 DID，应回 NRC 0x31 requestOutOfRange
+    request: "22 12 34"
+    expect_nrc: 0x31
+
+  - id: short_message
+    description: 0x22 缺少 DID 参数，应回 NRC 0x13 长度错误
+    request: "22"
+    expect_nrc: 0x13
+
+  - id: write_did_in_default_session
+    description: 默认会话写 DID，应回 NRC 0x7F 当前会话不支持
+    request: "2E F1 90 00"
+    expect_nrc: 0x7F
+
+  - id: unsupported_service
+    description: 未实现的服务，应回 NRC 0x11 serviceNotSupported
+    request: "2F 01 02"
+    expect_nrc: 0x11

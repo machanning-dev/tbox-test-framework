@@ -1,0 +1,12 @@
+# 故障注入环境：模拟 T-Box 对 VIN 读取不响应。
+# 用于演示「框架如何区分环境/通信异常与产品缺陷，并抓取现场」。
+# 用法：pytest demo --env mock_fault
+transport:
+  request_timeout_ms: 200
+  retries: 2
+
+mock:
+  faults:
+    - service: 0x22
+      did: 0xF190
+      action: drop

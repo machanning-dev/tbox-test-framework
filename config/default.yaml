@@ -1,0 +1,16 @@
+# 全局默认配置（各环境 yaml 只需覆盖差异项）
+transport:
+  type: mock
+  request_timeout_ms: 300      # 单次请求等待上限：P2 + CAN-TP 传输余量
+  p2_timeout_ms: 50            # 服务器 P2
+  p2_star_timeout_ms: 5000     # 收到 0x78 后的总等待上限（P2*）
+  p2_star_poll_ms: 20
+  retries: 2                   # 仅对传输异常重试，不对断言重试
+  retry_backoff_ms: 50
+
+mock:
+  response_delay_ms: 2
+  pending_delay_ms: 120        # 0x78 挂起多久后给出最终响应
+
+evidence:
+  dir: artifacts

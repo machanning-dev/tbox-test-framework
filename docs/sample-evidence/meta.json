@@ -1,0 +1,13 @@
+{
+  "case": "demo/test_fault_evidence.py::test_vin_read_under_fault",
+  "status": "failed",
+  "duration_s": 0.792,
+  "env": "mock_fault",
+  "config": "config\\mock_fault.yaml",
+  "transport": "mock",
+  "retries": 2,
+  "p2_star_timeout_ms": 5000,
+  "frames": 8,
+  "error": "core.driver.base.TransportError: 0x22 重试 2 次仍无响应：DUT 在 200ms 内无响应 (mock 注入 drop)",
+  "attachments": []
+}
